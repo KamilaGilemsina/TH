@@ -1,0 +1,149 @@
+﻿<Page x:Class="TH.Pages.AdministrationPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:TH.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Администрирование"
+      Loaded="Page_Loaded">
+    <Grid Background="{StaticResource BackgroundBrush}" Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="⚙️ Администрирование" Style="{StaticResource PageTitle}" Margin="0,0,0,15"/>
+
+        <TabControl Grid.Row="1" Background="White" BorderBrush="LightGray" BorderThickness="1">
+            <TabItem Header="👥 Преподаватели" FontWeight="SemiBold">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Content="➕ Добавить преподавателя" Click="AddTeacher_Click" Width="Auto" Margin="0,0,10,0"/>
+                        <Button Content="💾 Сохранить все изменения" Click="SaveAllTeachers_Click" Width="Auto"/>
+                    </StackPanel>
+                    <DataGrid RowEditEnding="DataGrid_RowEditEnding" x:Name="dgPrepodavateli" Grid.Row="1" AutoGenerateColumns="False" 
+                              CanUserDeleteRows="True" CanUserAddRows="True" RowHeight="35">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ID}" IsReadOnly="True" Width="50"/>
+                            <DataGridTextColumn Header="ФИО" Binding="{Binding FIO}" Width="250"/>
+                            <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="150"/>
+                            <DataGridTextColumn Header="Пароль" Binding="{Binding Password}" Width="120"/>
+                            <DataGridComboBoxColumn Header="Роль" SelectedValueBinding="{Binding Role}" Width="150">
+                                <DataGridComboBoxColumn.ItemsSource>
+                                    <x:Array Type="sys:String" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+                                        <sys:String>Преподаватель</sys:String>
+                                        <sys:String>ЗавКафедрой</sys:String>
+                                        <sys:String>Администратор</sys:String>
+                                    </x:Array>
+                                </DataGridComboBoxColumn.ItemsSource>
+                            </DataGridComboBoxColumn>
+                            <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="200"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="120"/>
+                            <DataGridTemplateColumn Header="Удалить" Width="60">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="❌" Click="DeleteTeacher_Click" Tag="{Binding ID}" Width="40"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="📚 Предметы" FontWeight="SemiBold">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10" Grid.Row="0">
+                        <Button Content="➕ Добавить предмет" Click="AddSubject_Click" Width="Auto" Margin="0,0,10,0"/>
+                        <Button Content="💾 Сохранить изменения" Click="SaveAllSubjects_Click" Width="Auto"/>
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" RowEditEnding="DataGrid_RowEditEnding" x:Name="dgPredmety" AutoGenerateColumns="False" RowHeight="35" CanUserDeleteRows="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ID}" IsReadOnly="True" Width="50"/>
+                            <DataGridTextColumn Header="Название предмета" Binding="{Binding Nazvaniye}" Width="300"/>
+                            <DataGridTextColumn Header="Кредиты" Binding="{Binding Kredity}" Width="100"/>
+                            <DataGridTextColumn Header="Кафедра" Binding="{Binding Kafedra}" Width="200"/>
+                            <DataGridTemplateColumn Header="Удалить" Width="60">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="❌" Click="DeleteSubject_Click" Tag="{Binding ID}" Width="40"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="👨‍🎓 Группы" FontWeight="SemiBold">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Content="➕ Добавить группу" Click="AddGroup_Click" Width="Auto" Margin="0,0,10,0"/>
+                        <Button Content="💾 Сохранить изменения" Click="SaveAllGroups_Click" Width="Auto"/>
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" RowEditEnding="DataGrid_RowEditEnding" x:Name="dgGruppy" AutoGenerateColumns="False" RowHeight="35" CanUserDeleteRows="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ID}" IsReadOnly="True" Width="50"/>
+                            <DataGridTextColumn Header="Название группы" Binding="{Binding Nazvaniye}" Width="150"/>
+                            <DataGridTextColumn Header="Курс" Binding="{Binding Kurs}" Width="80"/>
+                            <DataGridTextColumn Header="Направление" Binding="{Binding Napravlenie}" Width="250"/>
+                            <DataGridTemplateColumn Header="Удалить" Width="60">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="❌" Click="DeleteGroup_Click" Tag="{Binding ID}" Width="40"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="📅 Учебные годы" FontWeight="SemiBold">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Content="➕ Добавить год" Click="AddYear_Click" Width="Auto" Margin="0,0,10,0"/>
+                        <Button Content="💾 Сохранить изменения" Click="SaveAllYears_Click" Width="Auto"/>
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" RowEditEnding="DataGrid_RowEditEnding" x:Name="dgGody" AutoGenerateColumns="False" RowHeight="35" CanUserDeleteRows="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ID}" IsReadOnly="True" Width="50"/>
+                            <DataGridTextColumn Header="Название" Binding="{Binding GodName}" Width="120"/>
+                            <DataGridTextColumn Header="Дата начала" Binding="{Binding DataNachala}" Width="Auto"/>
+                            <DataGridTextColumn Header="Дата окончания" Binding="{Binding DataOkonchaniya}" Width="Auto"/>
+                            <DataGridTemplateColumn Header="Удалить" Width="60">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="❌" Click="DeleteYear_Click" Tag="{Binding ID}" Width="40"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <TextBlock Grid.Row="2" Text="* Для сохранения изменений нажимайте 'Сохранить' после редактирования ячеек" 
+                   Margin="0,10,0,0" FontSize="11" Foreground="Gray"/>
+    </Grid>
+</Page>

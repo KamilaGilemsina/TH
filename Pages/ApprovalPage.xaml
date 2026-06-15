@@ -1,0 +1,49 @@
+﻿<Page x:Class="TH.Pages.ApprovalPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:TH.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Утверждение часов">
+
+    <Grid Background="{StaticResource BackgroundBrush}" Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="✅ Утверждение часов преподавателей" Style="{StaticResource PageTitle}" Margin="0,0,0,15"/>
+
+        <DataGrid x:Name="dgChasy" Grid.Row="1" AutoGenerateColumns="False" 
+                  CanUserAddRows="False" CanUserDeleteRows="False"
+                  BorderBrush="LightGray" RowHeight="35" HeadersVisibility="Column">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Преподаватель" Binding="{Binding Prepodavateli.FIO}" IsReadOnly="True" Width="Auto"/>
+                <DataGridTextColumn Header="Предмет" Binding="{Binding Predmety.Nazvaniye}" IsReadOnly="True" Width="Auto"/>
+                <DataGridTextColumn Header="Группа" Binding="{Binding Gruppy.Nazvaniye}" IsReadOnly="True" Width="Auto"/>
+                <DataGridTextColumn Header="Запланировано" Binding="{Binding Zaplanirovano}" IsReadOnly="True" Width="Auto"/>
+                <DataGridTextColumn Header="Фактически" Binding="{Binding Fakticheski}" IsReadOnly="True" Width="Auto"/>
+                <DataGridTemplateColumn Header="Статус" Width="Auto">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ComboBox ItemsSource="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=Page}, Path=DataContext.Statuses}"
+                                      SelectedItem="{Binding Status, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                      DisplayMemberPath="Key" SelectedValuePath="Key"
+                                      IsEditable="False" Height="28" Width="120"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border Grid.Row="2" Background="White" Padding="12" Margin="0,15,0,0" CornerRadius="8" BorderBrush="LightGray" BorderThickness="1">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="💾 Сохранить изменения" Click="SaveChanges_Click" Height="36" Width="Auto"/>
+                <TextBox x:Name="txtComment" Width="250" Margin="15,0,0,0" Height="36" 
+                         ToolTip="Комментарий при отклонении"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

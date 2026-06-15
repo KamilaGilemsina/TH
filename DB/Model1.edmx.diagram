@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="afc194dc3fac4b2bb7ac4b993bf6cfba" Name="Diagram1">
+        <EntityTypeShape EntityType="TeachersHoursDBModel.Chasy" Width="1.5" PointX="3" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="TeachersHoursDBModel.Gruppy" Width="1.5" PointX="0.75" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="TeachersHoursDBModel.HistoryChasy" Width="1.5" PointX="5.25" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="TeachersHoursDBModel.Predmety" Width="1.5" PointX="0.75" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="TeachersHoursDBModel.Prepodavateli" Width="1.5" PointX="0.75" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="TeachersHoursDBModel.UchebnyeGody" Width="1.5" PointX="0.75" PointY="12.25" IsExpanded="true" />
+        <AssociationConnector Association="TeachersHoursDBModel.FK__Chasy__GruppaID__4CA06362" ManuallyRouted="false" />
+        <AssociationConnector Association="TeachersHoursDBModel.FK__Chasy__PredmetID__4BAC3F29" ManuallyRouted="false" />
+        <AssociationConnector Association="TeachersHoursDBModel.FK__Chasy__Prepodara__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="TeachersHoursDBModel.FK__Chasy__UchebnyiG__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="TeachersHoursDBModel.FK__HistoryCh__Chasy__5165187F" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="TeachersHoursDBModel.Plany" Width="1.5" PointX="3" PointY="7.75" />
+        <EntityTypeShape EntityType="TeachersHoursDBModel.sysdiagrams" Width="1.5" PointX="5.375" PointY="5.75" />
+        <AssociationConnector Association="TeachersHoursDBModel.FK_Plany_Gruppy" />
+        <AssociationConnector Association="TeachersHoursDBModel.FK_Plany_Predmety" />
+        <AssociationConnector Association="TeachersHoursDBModel.FK_Plany_Prepodavateli" />
+        <AssociationConnector Association="TeachersHoursDBModel.FK_Plany_UchebnyeGody" />
+        <EntityTypeShape EntityType="TeachersHoursDBModel.AuditLog" Width="1.5" PointX="3" PointY="13" />
+        <AssociationConnector Association="TeachersHoursDBModel.FK_AuditLog_Prepodavateli" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

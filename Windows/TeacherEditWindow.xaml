@@ -1,0 +1,51 @@
+﻿<Window x:Class="TH.Windows.TeacherEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TH.Windows"
+        mc:Ignorable="d"
+        Title="Добавление преподавателя" 
+        WindowStartupLocation="CenterOwner"
+        Height="580" Width="400"
+        ResizeMode="NoResize">
+    <Grid Background="{StaticResource BackgroundBrush}" Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="👨‍🏫 Новый преподаватель" FontSize="18" FontWeight="Bold" 
+                   Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="ФИО*" FontWeight="SemiBold" Margin="0,5"/>
+            <TextBox x:Name="txtFIO" Height="32"/>
+
+            <TextBlock Text="Логин*" FontWeight="SemiBold" Margin="0,10,0,5"/>
+            <TextBox x:Name="txtLogin" Height="32"/>
+
+            <TextBlock Text="Пароль*" FontWeight="SemiBold" Margin="0,10,0,5"/>
+            <PasswordBox x:Name="txtPassword" Height="32"/>
+
+            <TextBlock Text="Роль" FontWeight="SemiBold" Margin="0,10,0,5"/>
+            <ComboBox x:Name="cmbRole" Height="32" SelectedIndex="0">
+                <ComboBoxItem Content="Преподаватель"/>
+                <ComboBoxItem Content="ЗавКафедрой"/>
+                <ComboBoxItem Content="Администратор"/>
+            </ComboBox>
+
+            <TextBlock Text="Email" FontWeight="SemiBold" Margin="0,10,0,5"/>
+            <TextBox x:Name="txtEmail" Height="32"/>
+
+            <TextBlock Text="Телефон" FontWeight="SemiBold" Margin="0,10,0,5"/>
+            <TextBox x:Name="txtPhone" Height="32"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="Сохранить" Click="Save_Click" Width="Auto" Margin="0,0,10,0"/>
+            <Button Content="Отмена" Click="Cancel_Click" Width="Auto"/>
+        </StackPanel>
+    </Grid>
+</Window>

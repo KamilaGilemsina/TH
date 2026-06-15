@@ -1,0 +1,38 @@
+﻿<Page x:Class="TH.Pages.SummaryReportPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:TH.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Сводная ведомость">
+    <Grid Background="{StaticResource BackgroundBrush}" Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="📊 Сводная ведомость по кафедре" Style="{StaticResource PageTitle}" Margin="0,0,0,15"/>
+
+        <Border Grid.Row="1" Background="White" Padding="10" CornerRadius="6" Margin="0,0,0,15" BorderBrush="LightGray" BorderThickness="1">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Text="Учебный год:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                <ComboBox x:Name="cmbGod" Width="150" Margin="10,0,20,0" Height="30" VerticalAlignment="Center" DisplayMemberPath="GodName" SelectedValuePath="ID"/>
+                <Button Content="Сформировать" Click="GenerateReport_Click" Margin="0,0,10,0"/>
+                <Button Content="📎 Экспорт в Excel" Click="ExportToExcel_Click"/>
+            </StackPanel>
+        </Border>
+
+        <DataGrid x:Name="dgSummary" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" 
+                  BorderBrush="LightGray" RowHeight="35">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Преподаватель" Binding="{Binding FIO}" Width="240"/>
+                <DataGridTextColumn Header="Запланировано (ч)" Binding="{Binding TotalPlan}" Width="150"/>
+                <DataGridTextColumn Header="Фактически (ч)" Binding="{Binding TotalFact}" Width="150"/>
+                <DataGridTextColumn Header="Выполнение, %" Binding="{Binding Percent}" Width="120"/>
+                <DataGridTextColumn Header="Кол-во дисциплин" Binding="{Binding SubjectsCount}" Width="130"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>
